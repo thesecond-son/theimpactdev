@@ -139,6 +139,9 @@ src="https://www.facebook.com/tr?id=2013017630104228&ev=PageView&noscript=1"/></
   .browser-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--paper)}
   .browser-bar span{width:9px;height:9px;border-radius:50%;background:var(--line)}
   .browser-bar em{font-style:normal;font-size:12px;color:var(--muted);margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .keep{display:flex;gap:12px;align-items:flex-start;margin-top:18px;max-width:580px;background:#E9F8EE;border:1px solid #BDE7CB;border-radius:14px;padding:14px 16px;font-size:14.5px;color:var(--ink-2)}
+  .keep i{font-size:22px;color:#16A34A;line-height:1}
+  .keep b{color:var(--ink)}
   .hero-shot{padding-bottom:70px}
   .hero-phone{position:absolute;right:-18px;bottom:0;width:150px;border:7px solid #0d0620;border-radius:26px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
   .hero-phone img{width:100%;aspect-ratio:390/700;object-fit:cover;object-position:top}
@@ -364,6 +367,13 @@ src="https://www.facebook.com/tr?id=2013017630104228&ev=PageView&noscript=1"/></
   .pkg input:checked + .pkg-body .pkg-pick::before{content:'✓ ';}
   .pkg-unsure{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:14.5px;color:var(--ink);cursor:pointer;padding:12px 14px;border:1.5px dashed var(--line);border-radius:12px}
   .pkg-unsure:has(input:checked){border-color:var(--amber);background:#FFF8EB}
+  #contact-label{margin-top:16px}
+  .more{margin-top:22px;border:1.5px dashed var(--line);border-radius:14px;padding:4px 18px}
+  .more summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--ink);font-size:15px;display:flex;gap:10px;align-items:center;list-style:none}
+  .more summary::-webkit-details-marker{display:none}
+  .more summary::before{content:'+';font-size:20px;line-height:1;color:var(--amber-text)}
+  .more[open] summary::before{content:'−'}
+  .more-body{padding-bottom:18px}
   .pkg-error,.form-error{display:none;color:var(--red);font-size:14px;margin-top:10px;font-weight:500}
   .pkg-error.show,.form-error.show{display:block}
   .form-error a{text-decoration:underline}
@@ -429,7 +439,7 @@ src="https://www.facebook.com/tr?id=2013017630104228&ev=PageView&noscript=1"/></
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <div class="pill reveal"><i class="bi bi-patch-check-fill"></i> Live in 10 business days · One-time fee</div>
+      <div class="pill reveal"><i class="bi bi-whatsapp"></i> Keep selling on WhatsApp and Instagram</div>
       <h1 class="reveal">Your shop, open <em>168 hours a week.</em> Customers browse, pay and get confirmed without you.</h1>
       <p class="hero-sub reveal">StoreFront Pro is a complete online store for product businesses. Keep every WhatsApp and Instagram customer you already have, and add the ones who would rather tap "Buy" than send a message.</p>
       <div class="wins reveal">
@@ -441,7 +451,11 @@ src="https://www.facebook.com/tr?id=2013017630104228&ev=PageView&noscript=1"/></
         <a href="#lead-form" class="btn btn-amber">Book my free consultation <i class="bi bi-arrow-right"></i></a>
         <a href="#demo" class="btn btn-line"><i class="bi bi-play-circle"></i> Watch a real store</a>
       </div>
-      <p class="cta-note reveal"><i class="bi bi-shield-check"></i> Free consultation. Pay half to start and the rest only when your store is working.</p>
+      <p class="cta-note reveal"><i class="bi bi-shield-check"></i> Free consultation. Live in 10 business days. Pay half to start and the rest only when your store is working.</p>
+      <div class="keep reveal">
+        <i class="bi bi-whatsapp"></i>
+        <p><b>You don't have to stop selling on WhatsApp or Instagram.</b> Keep chatting with customers like you do now. When they're ready to buy, send them a product link so they can pay, instead of sending your account number.</p>
+      </div>
     </div>
 
     <div class="hero-shot reveal">
@@ -879,7 +893,7 @@ src="https://www.facebook.com/tr?id=2013017630104228&ev=PageView&noscript=1"/></
         </div>
 
         <div class="step">
-          <div class="step-title"><span class="step-num">1</span> Your contact details</div>
+          <div class="step-title"><span class="step-num">1</span> Four quick questions</div>
           <div class="field-grid">
             <div class="field full">
               <label for="f-name">Full name <span class="req">*</span></label>
@@ -888,20 +902,6 @@ src="https://www.facebook.com/tr?id=2013017630104228&ev=PageView&noscript=1"/></
             <div class="field">
               <label for="f-phone">Phone number <span class="req">*</span></label>
               <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required placeholder="+234 …">
-            </div>
-            <div class="field">
-              <label for="f-email">Email address <span class="req">*</span></label>
-              <input type="email" id="f-email" name="email" autocomplete="email" required placeholder="you@example.com">
-            </div>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step-title"><span class="step-num">2</span> Your business</div>
-          <div class="field-grid">
-            <div class="field">
-              <label for="f-biz">Business name <span class="opt">Optional</span></label>
-              <input type="text" id="f-biz" name="business_name" autocomplete="organization" placeholder="Your business name">
             </div>
             <div class="field">
               <label for="f-type">What do you sell? <span class="req">*</span></label>
@@ -919,10 +919,20 @@ src="https://www.facebook.com/tr?id=2013017630104228&ev=PageView&noscript=1"/></
               </select>
             </div>
           </div>
+          <div class="field">
+            <span class="lbl" id="contact-label">How should we contact you? <span class="req">*</span></span>
+            <div class="radio-row" role="radiogroup" aria-labelledby="contact-label">
+              <label><input type="radio" name="contact_preference" value="WhatsApp call" checked> WhatsApp call</label>
+              <label><input type="radio" name="contact_preference" value="Google Meet"> Google Meet</label>
+              <label><input type="radio" name="contact_preference" value="Regular phone call"> Phone call</label>
+            </div>
+          </div>
         </div>
 
-        <div class="step">
-          <div class="step-title"><span class="step-num">3</span> Which store are you leaning towards?</div>
+        <details class="more" id="more-details">
+          <summary>Add a package choice or a call time <span class="opt">Optional</span></summary>
+          <div class="more-body">
+            <div class="lbl" style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:10px">Which store are you leaning towards?</div>
           <div class="pkg-grid" role="radiogroup" aria-label="Package">
             <label class="pkg">
               <input type="radio" name="package" value="Standard Store (Tier 1, local payments) - ₦400,000" data-price="400000" data-name="Standard Store">
@@ -938,32 +948,23 @@ src="https://www.facebook.com/tr?id=2013017630104228&ev=PageView&noscript=1"/></
             </label>
           </div>
           <label class="pkg-unsure"><input type="radio" name="package" value="Not sure yet" data-price="" data-name="Not sure yet"> I'm not sure yet, help me choose</label>
-          <div class="pkg-error" id="pkg-error" role="alert">Please choose a package, or select "I'm not sure yet".</div>
-        </div>
-
-        <div class="step">
-          <div class="step-title"><span class="step-num">4</span> When should we call?</div>
-          <p class="step-sub">We'll confirm your slot.</p>
-          <div class="field">
-            <span class="lbl" id="contact-label">How should we contact you? <span class="req">*</span></span>
-            <div class="radio-row" role="radiogroup" aria-labelledby="contact-label">
-              <label><input type="radio" name="contact_preference" value="WhatsApp call" checked> WhatsApp call</label>
-              <label><input type="radio" name="contact_preference" value="Google Meet"> Google Meet</label>
-              <label><input type="radio" name="contact_preference" value="Regular phone call"> Phone call</label>
+            <div class="field-grid when">
+              <div class="field">
+                <label for="f-date">Preferred date <span class="opt">Optional</span></label>
+                <input type="date" id="f-date" name="preferred_date">
+              </div>
+              <div class="field">
+                <label for="f-time">Preferred time <span class="opt">Optional</span></label>
+                <input type="time" id="f-time" name="preferred_time">
+              </div>
+              <div class="field full">
+                <label for="f-email">Email address <span class="opt">Optional</span></label>
+                <input type="email" id="f-email" name="email" autocomplete="email" placeholder="you@example.com">
+              </div>
             </div>
+            <p class="tz-note">Skip this and we will message you to agree a time. Use your local time if you add one.</p>
           </div>
-          <div class="field-grid when">
-            <div class="field">
-              <label for="f-date">Preferred date <span class="req">*</span></label>
-              <input type="date" id="f-date" name="preferred_date" required>
-            </div>
-            <div class="field">
-              <label for="f-time">Preferred time <span class="req">*</span></label>
-              <input type="time" id="f-time" name="preferred_time" required>
-            </div>
-          </div>
-          <p class="tz-note">Use your local time. We'll confirm availability.</p>
-        </div>
+        </details>
 
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" aria-hidden="true">
 
@@ -1049,6 +1050,7 @@ src="https://www.facebook.com/tr?id=2013017630104228&ev=PageView&noscript=1"/></
     btn.addEventListener('click', function(){
       var r = document.querySelector('input[name="package"][data-name="' + btn.dataset.pkg + '"]');
       if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+      var more = document.getElementById('more-details'); if (more) more.open = true;
     });
   });
 
@@ -1059,7 +1061,6 @@ src="https://www.facebook.com/tr?id=2013017630104228&ev=PageView&noscript=1"/></
 
   const form = document.getElementById('lead');
   const formError = document.getElementById('form-error');
-  const pkgError = document.getElementById('pkg-error');
   const submitBtn = document.getElementById('submit-btn');
   const submitLabel = submitBtn.innerHTML;
   const dateInput = document.getElementById('f-date');
@@ -1081,7 +1082,6 @@ src="https://www.facebook.com/tr?id=2013017630104228&ev=PageView&noscript=1"/></
     document.getElementById(id).addEventListener('input', () => setInvalid(id, false));
     document.getElementById(id).addEventListener('change', () => setInvalid(id, false));
   });
-  form.querySelectorAll('input[name="package"]').forEach(r => r.addEventListener('change', () => pkgError.classList.remove('show')));
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -1092,41 +1092,44 @@ src="https://www.facebook.com/tr?id=2013017630104228&ev=PageView&noscript=1"/></
     const checks = {
       'f-name':  String(data.name || '').trim().length > 1,
       'f-phone': phoneDigits.length >= 7,
-      'f-email': /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email || '').trim()),
       'f-type':  !!data.business_type,
-      'f-date':  !!data.preferred_date && data.preferred_date >= todayStr,
-      'f-time':  !!data.preferred_time
+      // Optional fields: only checked when filled in
+      'f-email': !data.email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email).trim()),
+      'f-date':  !data.preferred_date || data.preferred_date >= todayStr
     };
     let ok = true, firstBad = null;
     Object.entries(checks).forEach(([id, valid]) => {
       setInvalid(id, !valid);
       if (!valid){ ok = false; if (!firstBad) firstBad = id; }
     });
-    const pkgChosen = !!data.package;
-    pkgError.classList.toggle('show', !pkgChosen);
-    if (!pkgChosen) ok = false;
 
     if (!ok){
       formError.textContent = 'Please complete the highlighted fields.';
       formError.classList.add('show');
-      const target = firstBad ? document.getElementById(firstBad) : pkgError;
+      if (firstBad === 'f-email' || firstBad === 'f-date') document.getElementById('more-details').open = true;
+      const target = document.getElementById(firstBad);
       target.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
     formError.classList.remove('show');
 
-    const picked = form.querySelector('input[name="package"]:checked');
+    const pickedEl = form.querySelector('input[name="package"]:checked');
+    const picked = pickedEl ? pickedEl.dataset : { name: 'Not chosen', price: '' };
+    if (!data.package) data.package = 'Not chosen';
+    if (!data.email) delete data.email;
+    if (!data.preferred_date) data.preferred_date = 'Not given';
+    if (!data.preferred_time) data.preferred_time = 'Not given';
     const payload = {
       ...data,
-      package_name: picked.dataset.name,
-      package_price_ngn: picked.dataset.price || 'n/a',
+      package_name: picked.name,
+      package_price_ngn: picked.price || 'n/a',
       lead_source: 'StoreFront Pro landing page (new design)',
       page_url: location.href.split('#')[0],
       submitted_at: new Date().toISOString(),
       visitor_timezone: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''),
       ...tracking,
-      _subject: 'StoreFront Pro lead: ' + data.name + ' | ' + picked.dataset.name,
-      _replyto: data.email
+      _subject: 'StoreFront Pro lead: ' + data.name + ' | ' + picked.name,
+      ...(data.email ? { _replyto: data.email } : {})
     };
 
     submitBtn.disabled = true;
@@ -1141,8 +1144,8 @@ src="https://www.facebook.com/tr?id=2013017630104228&ev=PageView&noscript=1"/></
       if (!res.ok) throw new Error('Submission failed');
       try {
         sessionStorage.setItem('sfpLead', JSON.stringify({
-          name: data.name, package: picked.dataset.name, contact: data.contact_preference,
-          date: data.preferred_date, time: data.preferred_time
+          name: data.name, package: pickedEl ? picked.name : '', contact: data.contact_preference,
+          date: /^\d/.test(data.preferred_date) ? data.preferred_date : '', time: /^\d/.test(data.preferred_time) ? data.preferred_time : ''
         }));
       } catch (e) {}
       window.location.href = THANK_YOU_PAGE;
@@ -1203,8 +1206,8 @@ src="https://www.facebook.com/tr?id=2013017630104228&ev=PageView&noscript=1"/></
     });
     form.addEventListener('submit', function () {
       var invalid = form.querySelectorAll(':invalid').length;
-      var pkg = form.querySelector('input[name="package"]:checked');
-      track('form_submit_attempt', { has_errors: (invalid > 0 || !pkg) ? 'yes' : 'no' });
+      var bad = ['f-name', 'f-phone', 'f-type'].some(function (id) { var el = document.getElementById(id); return el && !String(el.value).trim(); });
+      track('form_submit_attempt', { has_errors: (invalid > 0 || bad) ? 'yes' : 'no' });
     });
   }
 })();
