@@ -29,20 +29,20 @@
     ========================================================= */
 
     :root{
-      --void:#0c0818;
-      --void-2:#110b22;
-      --surface:#161029;
-      --surface-2:#1d1638;
+      --void:#FBF9FF;
+      --void-2:#F3EEFB;
+      --surface:#FFFFFF;
+      --surface-2:#F7F3FD;
 
-      --line:#2a2348;
-      --line-soft:#221c3d;
+      --line:#DDD3EE;
+      --line-soft:#E9E2F4;
 
       --signal:#F59E0B;
       --signal-2:#FBBF24;
 
-      --bone:#f3f1fa;
-      --bone-dim:#b8b2d4;
-      --muted:#8a82a8;
+      --bone:#1C0A38;
+      --bone-dim:#4B3F66;
+      --muted:#766A92;
 
       --mono:'JetBrains Mono',monospace;
       --disp:'Space Grotesk',sans-serif;
@@ -50,7 +50,20 @@
 
       --ease:cubic-bezier(.16,1,.3,1);
       --radius:16px;
-    }
+    
+    --ovl:28,10,56; --page-rgb:251,249,255;
+    --signal-text:#B45309; --signal-text-2:#D97706; --on-signal:#1C0A38;
+    color-scheme:light;
+  }
+  /* Dark sections: nav, hero, closing call to action and footer keep the deep purple look */
+  nav, .mobile-menu, .hero, .cta-band, footer, .closing{
+    --void:#0c0818; --void-2:#110b22; --surface:#161029; --surface-2:#1d1638; --line:#2a2348; --line-soft:#221c3d; --bone:#f3f1fa; --bone-dim:#b8b2d4; --muted:#8a82a8;
+    --ovl:255,255,255; --page-rgb:21,6,38;
+    --signal-text:#F59E0B; --signal-text-2:#FBBF24; --on-signal:#1C0A38;
+    color:var(--bone); color-scheme:dark;
+  }
+  .hero, footer, .closing{ background:var(--void); }
+
 
 
     /* =========================================================
@@ -119,12 +132,12 @@
 
       background-image:
         linear-gradient(
-          rgba(255,255,255,.025) 1px,
+          rgba(var(--ovl),.025) 1px,
           transparent 1px
         ),
         linear-gradient(
           90deg,
-          rgba(255,255,255,.025) 1px,
+          rgba(var(--ovl),.025) 1px,
           transparent 1px
         );
 
@@ -157,7 +170,7 @@ nav{
   justify-content:space-between;
   gap:32px;
 
-  background:rgba(12,8,24,.72);
+  background:rgba(var(--page-rgb),.72);
   backdrop-filter:blur(16px) saturate(140%);
   -webkit-backdrop-filter:blur(16px) saturate(140%);
 
@@ -169,7 +182,7 @@ nav{
 }
 
 nav.scrolled{
-  background:rgba(12,8,24,.94);
+  background:rgba(var(--page-rgb),.94);
   border-bottom-color:var(--line-soft);
 }
 
@@ -273,7 +286,7 @@ nav.scrolled{
   padding:10px 18px;
 
   background:var(--signal);
-  color:var(--void);
+  color:var(--on-signal);
 
   border-radius:100px;
 
@@ -316,7 +329,7 @@ nav.scrolled{
   border:1px solid var(--line);
   border-radius:12px;
 
-  background:rgba(255,255,255,.04);
+  background:rgba(var(--ovl),.04);
   color:var(--bone);
 
   align-items:center;
@@ -387,14 +400,14 @@ nav.scrolled{
 
     padding:10px;
 
-    background:rgba(12,8,24,.98);
+    background:rgba(var(--page-rgb),.98);
 
     border:1px solid var(--line);
     border-radius:18px;
 
     box-shadow:
       0 20px 50px rgba(0,0,0,.4),
-      0 0 0 1px rgba(255,255,255,.02);
+      0 0 0 1px rgba(var(--ovl),.02);
 
     opacity:0;
     visibility:hidden;
@@ -443,7 +456,7 @@ nav.scrolled{
 
   .mobile-menu a:hover{
     color:var(--bone);
-    background:rgba(255,255,255,.05);
+    background:rgba(var(--ovl),.05);
   }
 
   .mobile-menu a i{
@@ -457,18 +470,18 @@ nav.scrolled{
     justify-content:center;
 
     background:var(--signal);
-    color:var(--void);
+    color:var(--on-signal);
 
     font-weight:600;
   }
 
   .mobile-menu .mobile-cta i{
-    color:var(--void);
+    color:var(--on-signal);
   }
 
   .mobile-menu .mobile-cta:hover{
     background:var(--signal-2);
-    color:var(--void);
+    color:var(--on-signal);
   }
 }
 
@@ -515,7 +528,7 @@ nav.scrolled{
       text-transform:uppercase;
       letter-spacing:.14em;
 
-      color:var(--signal);
+      color:var(--signal-text);
     }
 
     .eyebrow::before{
@@ -584,7 +597,7 @@ nav.scrolled{
     }
 
     .hero h1 .accent{
-      color:var(--signal);
+      color:var(--signal-text);
     }
 
     .hero-description{
@@ -626,7 +639,7 @@ nav.scrolled{
 
     .btn-primary{
       background:var(--signal);
-      color:var(--void);
+      color:var(--on-signal);
     }
 
     .btn-primary:hover{
@@ -637,7 +650,7 @@ nav.scrolled{
     .btn-secondary{
       border:1px solid var(--line);
       color:var(--bone-dim);
-      background:rgba(255,255,255,.02);
+      background:rgba(var(--ovl),.02);
     }
 
     .btn-secondary:hover{
@@ -653,7 +666,7 @@ nav.scrolled{
 
     .trust-strip{
       border-bottom:1px solid var(--line-soft);
-      background:rgba(255,255,255,.015);
+      background:rgba(var(--ovl),.015);
     }
 
     .trust-grid{
@@ -677,7 +690,7 @@ nav.scrolled{
 
     .trust-number{
       font-family:var(--mono);
-      color:var(--signal);
+      color:var(--signal-text);
       font-size:12px;
       margin-bottom:9px;
     }
@@ -786,7 +799,7 @@ nav.scrolled{
       border:1px solid var(--line);
       border-radius:12px;
 
-      color:var(--signal);
+      color:var(--signal-text);
       font-size:18px;
 
       margin-bottom:28px;
@@ -843,7 +856,7 @@ nav.scrolled{
         linear-gradient(
           135deg,
           rgba(245,158,11,.08),
-          rgba(255,255,255,.015) 45%,
+          rgba(var(--ovl),.015) 45%,
           rgba(91,33,182,.08)
         );
 
@@ -889,7 +902,7 @@ nav.scrolled{
       border-radius:16px;
 
       background:var(--signal);
-      color:var(--void);
+      color:var(--on-signal);
 
       font-family:var(--disp);
       font-size:22px;
@@ -965,7 +978,7 @@ nav.scrolled{
     }
 
     .partnership-title h2 span{
-      color:var(--signal);
+      color:var(--signal-text);
     }
 
     .partnership-copy p{
@@ -996,7 +1009,7 @@ nav.scrolled{
     }
 
     .partnership-point i{
-      color:var(--signal);
+      color:var(--signal-text);
       margin-top:3px;
     }
 
@@ -1017,7 +1030,7 @@ nav.scrolled{
       border:1px solid var(--line);
       border-radius:var(--radius);
 
-      background:rgba(255,255,255,.015);
+      background:rgba(var(--ovl),.015);
 
       transition:
         transform .3s var(--ease),
@@ -1033,7 +1046,7 @@ nav.scrolled{
 
     .transparency-card .number{
       font-family:var(--mono);
-      color:var(--signal);
+      color:var(--signal-text);
       font-size:11px;
     }
 
@@ -1080,7 +1093,7 @@ nav.scrolled{
     }
 
     .closing h2 span{
-      color:var(--signal);
+      color:var(--signal-text);
     }
 
     .closing p{
@@ -1199,14 +1212,14 @@ nav.scrolled{
 
         padding:10px;
 
-        background:rgba(12,8,24,.97);
+        background:rgba(var(--page-rgb),.97);
 
         border:1px solid var(--line);
         border-radius:18px;
 
         box-shadow:
           0 20px 50px rgba(0,0,0,.35),
-          0 0 0 1px rgba(255,255,255,.02);
+          0 0 0 1px rgba(var(--ovl),.02);
 
         opacity:0;
         visibility:hidden;
@@ -1260,7 +1273,7 @@ nav.scrolled{
 
       .mobile-menu a:hover{
         color:var(--bone);
-        background:rgba(255,255,255,.05);
+        background:rgba(var(--ovl),.05);
       }
 
       .mobile-menu a i{
@@ -1274,18 +1287,18 @@ nav.scrolled{
         justify-content:center;
 
         background:var(--signal);
-        color:var(--void);
+        color:var(--on-signal);
 
         font-weight:600;
       }
 
       .mobile-menu .mobile-cta i{
-        color:var(--void);
+        color:var(--on-signal);
       }
 
       .mobile-menu .mobile-cta:hover{
         background:var(--signal-2);
-        color:var(--void);
+        color:var(--on-signal);
       }
 
 
