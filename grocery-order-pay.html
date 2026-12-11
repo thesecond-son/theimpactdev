@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Order &amp; Pay Grocer for Nigerian Grocery Stores | ImpactDev</title>
+<meta name="description" content="Replace WhatsApp order chaos with one online store where customers choose items, pay with automatic confirmation and pick delivery or pickup. Starts from N500,000. Tell us about your store." />
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://theimpactdev.vercel.app/grocery-order-pay" />
+
+<link rel="icon" type="image/png" href="logo-icon.png" />
+<link rel="apple-touch-icon" href="logo-icon.png" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ImpactDev" />
+<meta property="og:title" content="Order & Pay Grocer: your grocery store, online | ImpactDev" />
+<meta property="og:description" content="One online store for orders, payments and delivery. Starts from N500,000. Tell us about your store." />
+<meta property="og:image" content="https://theimpactdev.vercel.app/logo.png" />
+<meta property="og:url" content="https://theimpactdev.vercel.app/grocery-order-pay" />
+<meta property="og:locale" content="en_NG" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-817KQV5XYZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-817KQV5XYZ');
+</script>
+
+<style>
+  :root{
+    color-scheme:light;
+    --void:#FBF9FF; --void-2:#F3EEFB; --surface:#FFFFFF;
+    --line:#DDD3EE; --signal:#F59E0B; --signal-2:#FBBF24;
+    --accent-text:#B45309; --ink:#1C0A38; --dim:#4B3F66; --muted:#766A92;
+    --dark:#150A24; --shadow:0 12px 34px rgba(58,48,104,.09);
+    --disp:'Space Grotesk',sans-serif; --body:'Inter',sans-serif;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ background:var(--void); color:var(--ink); font-family:var(--body); line-height:1.6; }
+  a{ color:inherit; }
+
+  header{ background:var(--dark); padding:14px 20px; }
+  header .in{ max-width:760px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; }
+  header img{ height:34px; width:auto; display:block; }
+  header a.wa{ color:#F5E6C8; font-size:13.5px; text-decoration:none; }
+  header a.wa:hover{ text-decoration:underline; }
+
+  .hero{ background:var(--dark); color:#fff; padding:36px 20px 64px; }
+  .wrap{ max-width:760px; margin:0 auto; }
+  .eyebrow{ font-family:var(--disp); font-size:12px; letter-spacing:.14em; color:var(--signal-2); text-transform:uppercase; font-weight:600; }
+  h1{ font-family:var(--disp); font-size:clamp(28px,6vw,42px); line-height:1.12; margin:12px 0 14px; font-weight:700; }
+  .hero p.lead{ color:#E4DAF3; font-size:17px; max-width:600px; }
+  .pill{ display:inline-block; margin-top:20px; background:rgba(245,158,11,.14); border:1px solid rgba(251,191,36,.5); color:var(--signal-2); padding:9px 16px; border-radius:999px; font-weight:600; font-size:15px; }
+
+  main{ padding:0 20px 56px; }
+  .card{ max-width:760px; margin:-36px auto 0; background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:28px 26px 30px; }
+  .card h2{ font-family:var(--disp); font-size:22px; margin-bottom:6px; }
+  .card .sub{ color:var(--dim); font-size:14.5px; margin-bottom:22px; }
+
+  .bullets{ list-style:none; display:grid; gap:8px; margin:0 0 24px; padding:16px 18px; background:var(--void-2); border-radius:12px; font-size:14.5px; color:var(--dim); }
+  .bullets li{ padding-left:22px; position:relative; }
+  .bullets li::before{ content:""; position:absolute; left:2px; top:.55em; width:8px; height:8px; border-radius:50%; background:var(--signal); }
+
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .field{ display:flex; flex-direction:column; gap:7px; }
+  .field.full{ grid-column:1 / -1; }
+  label{ font-size:13px; font-weight:600; color:var(--dim); }
+  .req{ color:var(--accent-text); }
+  .opt{ color:var(--muted); font-weight:400; margin-left:4px; }
+  input, select, textarea{
+    font:inherit; font-size:16px; color:var(--ink); background:var(--void); border:1px solid var(--line);
+    border-radius:10px; padding:12px 14px; width:100%;
+  }
+  textarea{ resize:vertical; min-height:84px; }
+  input:focus, select:focus, textarea:focus{ outline:none; border-color:var(--signal); background:var(--void-2); }
+  .field.invalid input, .field.invalid select{ border-color:#dc2626; }
+  .hint{ font-size:12.5px; color:var(--muted); }
+  .hp{ position:absolute; left:-9999px; height:0; width:0; overflow:hidden; }
+
+  button.submit{
+    margin-top:24px; width:100%; border:0; cursor:pointer; background:var(--signal); color:var(--ink);
+    font-family:var(--disp); font-weight:700; font-size:17px; padding:15px 20px; border-radius:12px;
+    transition:transform .15s, background .15s, box-shadow .15s;
+  }
+  button.submit:hover{ transform:translateY(-2px); background:var(--signal-2); box-shadow:0 8px 24px rgba(245,158,11,.3); }
+  button.submit:disabled{ opacity:.7; cursor:wait; transform:none; box-shadow:none; }
+  .error{ display:none; color:#b91c1c; font-size:14px; margin-top:14px; }
+  .error.show{ display:block; }
+  .privacy{ margin-top:14px; font-size:12.5px; color:var(--muted); text-align:center; }
+
+  .done{ display:none; text-align:center; padding:12px 4px; }
+  .done.show{ display:block; }
+  .done .tick{ width:56px; height:56px; border-radius:50%; background:var(--signal); color:var(--ink); display:flex; align-items:center; justify-content:center; font-size:28px; font-weight:700; margin:0 auto 16px; }
+  .done h2{ margin-bottom:8px; }
+  .done p{ color:var(--dim); max-width:460px; margin:0 auto 10px; }
+  .done a.wabtn{ display:inline-block; margin-top:12px; padding:12px 22px; border-radius:10px; background:var(--dark); color:#fff; text-decoration:none; font-weight:600; }
+
+  footer{ text-align:center; color:var(--muted); font-size:12.5px; padding:0 20px 36px; }
+
+  @media (max-width:600px){
+    .grid{ grid-template-columns:1fr; }
+    .card{ padding:24px 18px 26px; margin-top:-28px; }
+    header a.wa{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a href="index.html" aria-label="ImpactDev home"><img src="logo-light.png" alt="ImpactDev Digital Solutions"></a>
+    <a class="wa" href="https://wa.me/2349114693886" target="_blank" rel="noopener">Prefer to chat? WhatsApp us</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Order &amp; Pay Grocer · For Nigerian grocery stores</div>
+    <h1>Replace WhatsApp order chaos with one online store.</h1>
+    <p class="lead">Customers choose their items, pay with automatic confirmation and pick delivery or pickup. Your staff see every order on one screen.</p>
+    <div class="pill">This offer starts from ₦500,000</div>
+  </div>
+</section>
+
+<main>
+  <div class="card" id="card">
+    <div id="formView">
+      <h2>Tell us about your store</h2>
+      <p class="sub">It takes about a minute. We will review your details and contact you on WhatsApp.</p>
+
+      <ul class="bullets">
+        <li>Online store on your own domain, built for phones, with up to 500 products and carton or unit pricing.</li>
+        <li>Paystack card, transfer and USSD payments with automatic confirmation, so no more checking screenshots.</li>
+        <li>Delivery fees by area, pickup option, staff order screen, training in Lagos or Abuja and 60 days of launch support.</li>
+      </ul>
+
+      <form id="lead" novalidate>
+        <div class="grid">
+          <div class="field">
+            <label for="f-name">Full name <span class="req">*</span></label>
+            <input type="text" id="f-name" name="name" autocomplete="name" required placeholder="Your full name">
+          </div>
+          <div class="field">
+            <label for="f-phone">WhatsApp number <span class="req">*</span></label>
+            <input type="tel" id="f-phone" name="whatsapp" autocomplete="tel" inputmode="tel" required placeholder="0803 000 0000">
+          </div>
+          <div class="field">
+            <label for="f-biz">Store name <span class="req">*</span></label>
+            <input type="text" id="f-biz" name="business_name" autocomplete="organization" required placeholder="Your store or business name">
+          </div>
+          <div class="field">
+            <label for="f-city">Where is your store? <span class="req">*</span></label>
+            <input type="text" id="f-city" name="location" required placeholder="e.g. Lekki, Lagos">
+          </div>
+          <div class="field full">
+            <label for="f-budget">What budget range are you ready to set aside for this project? <span class="req">*</span></label>
+            <select id="f-budget" name="budget_range" required>
+              <option value="">Select a range</option>
+              <option>Below ₦500,000</option>
+              <option>₦500,000 to ₦750,000</option>
+              <option>₦750,000 to ₦1,000,000</option>
+              <option>₦1,000,000 to ₦1,500,000</option>
+              <option>Above ₦1,500,000</option>
+            </select>
+            <span class="hint">The offer starts from ₦500,000. The final price depends on your catalogue and what you need.</span>
+          </div>
+          <div class="field full">
+            <label for="f-note">How do you take orders today? <span class="opt">(optional)</span></label>
+            <textarea id="f-note" name="current_process" placeholder="e.g. WhatsApp and phone calls, roughly 40 orders a day"></textarea>
+          </div>
+        </div>
+
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button type="submit" class="submit" id="submit-btn">Send my details</button>
+        <p class="error" id="form-error" role="alert"></p>
+        <p class="privacy">No payment is needed to send this form. We only use your details to contact you about your store.</p>
+      </form>
+    </div>
+
+    <div class="done" id="doneView">
+      <div class="tick">✓</div>
+      <h2>Thank you, we have your details.</h2>
+      <p>We will review them and contact you on WhatsApp to talk about your store and the right setup.</p>
+      <p>Want to reach us sooner?</p>
+      <a class="wabtn" id="wa-done" href="https://wa.me/2349114693886" target="_blank" rel="noopener">Message us on WhatsApp</a>
+    </div>
+  </div>
+</main>
+
+<footer>© 2026 ImpactDev Digital Solutions. All rights reserved.</footer>
+
+<script>
+  // Submissions go to the same Formspree inbox as StoreFront Pro; "lead_source" and the subject line tell them apart.
+  const FORM_ENDPOINT = 'https://formspree.io/f/mwlvrgnk';
+  const WHATSAPP_NUMBER = '2349114693886';
+
+  const form = document.getElementById('lead');
+  const formError = document.getElementById('form-error');
+  const submitBtn = document.getElementById('submit-btn');
+  const submitLabel = submitBtn.textContent;
+
+  const params = new URLSearchParams(location.search);
+  const tracking = {};
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','gclid','fbclid'].forEach(k => {
+    if (params.get(k)) tracking[k] = params.get(k);
+  });
+
+  const ids = ['f-name','f-phone','f-biz','f-city','f-budget'];
+  function setInvalid(id, bad){ document.getElementById(id).closest('.field').classList.toggle('invalid', bad); }
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => setInvalid(id, false));
+    el.addEventListener('change', () => setInvalid(id, false));
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (data._gotcha) return; // bots fill the hidden field
+    delete data._gotcha;
+
+    const digits = String(data.whatsapp || '').replace(/\D/g, '');
+    const checks = {
+      'f-name':   String(data.name || '').trim().length > 1,
+      'f-phone':  digits.length >= 10,
+      'f-biz':    String(data.business_name || '').trim().length > 1,
+      'f-city':   String(data.location || '').trim().length > 1,
+      'f-budget': !!data.budget_range
+    };
+    let ok = true, firstBad = null;
+    Object.entries(checks).forEach(([id, valid]) => {
+      setInvalid(id, !valid);
+      if (!valid){ ok = false; if (!firstBad) firstBad = id; }
+    });
+    if (!ok){
+      formError.textContent = 'Please complete the highlighted fields.';
+      formError.classList.add('show');
+      document.getElementById(firstBad).scrollIntoView({ behavior:'smooth', block:'center' });
+      return;
+    }
+    formError.classList.remove('show');
+
+    const payload = {
+      ...data,
+      lead_source: 'Order & Pay Grocer (Nigeria) form',
+      page_url: location.href.split('#')[0],
+      submitted_at: new Date().toISOString(),
+      ...tracking,
+      _subject: 'Order & Pay Grocer lead: ' + data.business_name + ' | ' + data.budget_range
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Submission failed');
+
+      if (typeof gtag === 'function') gtag('event', 'generate_lead', { lead_type: 'order_pay_grocer_ng', budget_range: data.budget_range });
+      const text = 'Hello ImpactDev, I just sent my details for Order & Pay Grocer. My store is ' + data.business_name + '.';
+      document.getElementById('wa-done').href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+      document.getElementById('formView').style.display = 'none';
+      document.getElementById('doneView').classList.add('show');
+      document.getElementById('card').scrollIntoView({ behavior:'smooth', block:'start' });
+    } catch (err) {
+      if (typeof gtag === 'function') gtag('event', 'form_error', { error_type: 'submit_failed' });
+      const text = 'Hello ImpactDev, I would like to enquire about Order & Pay Grocer. I am ' + data.name + '.';
+      const wa = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+      formError.innerHTML = 'Something went wrong sending your details. Please try again, or <a href="' + wa + '" target="_blank" rel="noopener">message us on WhatsApp</a>.';
+      formError.classList.add('show');
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitLabel;
+    }
+  });
+</script>
+</body>
+</html>
